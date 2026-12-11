@@ -7,5 +7,4 @@ numba==0.68.1
 scipy==1.18.1
 joblib==1.6.0
 soundfile==0.14.0
-gradio==6.33.0
 pytest==9.1.1

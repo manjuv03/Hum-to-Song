@@ -22,7 +22,7 @@ my_hum.wav
   3. Married         6.7%
 ```
 
-That is a real run on one of my own hums of Feeling, which the model never saw during training. A trained model is included in `models/`, so this works straight away. `python app.py` opens a web page where you can record yourself in the browser.
+That is a real run on one of my own hums of Feeling, which the model never saw during training. A trained model is included in `models/`, so this works straight away.
 
 The eight songs are labelled Feeling, Friend, Happy, Married, Necessities, NewYork, RememberMe and TryEverything.
 
@@ -93,7 +93,6 @@ Two changes would make a real app more useful. Adding a user's own first attempt
 hum_to_song.ipynb        full analysis: data, features, experiments, results
 src/humtosong/           feature extraction, DTW and the final model
 predict.py               command-line prediction
-app.py                   Gradio web demo
 models/humtosong.joblib  final model trained on all 800 recordings
 scripts/                 retrain the final model
 tests/                   unit tests (run with pytest)
@@ -103,8 +102,6 @@ docs/figures/            figures used in this README
 ## Reproducing the results
 
 The notebook downloads the dataset (about 1.5 GB) into `Data/MLEndHW/`. Pitch tracking takes about 25 minutes on two CPU cores the first time, and the features are then cached. `python scripts/train_final_model.py` retrains the model in `models/`.
-
-To put the web demo online for free, create a Gradio Space on Hugging Face and upload `app.py`, `requirements.txt`, `src/` and `models/`.
 
 ## References
 
