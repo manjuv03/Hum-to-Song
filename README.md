@@ -1,8 +1,5 @@
 # Hum to Song
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/manjuv03/Hum-to-Song/blob/main/hum_to_song.ipynb)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-
 Hum or whistle ten seconds of a song, and this model guesses which of eight songs it is. On people it has never heard, it gets the right song 45% of the time and has it in its top three 74% of the time. Random guessing would score 12.5%.
 
 I built this for the Principles of Machine Learning module (ECS7020P) at Queen Mary University of London, using the MLEnd Hums and Whistles II dataset: 800 recordings from 187 people.
