@@ -1,6 +1,6 @@
 # Hum to Song
 
-Hum or whistle ten seconds of a song, and this model guesses which of eight songs it is. On people it has never heard, it gets the right song 45% of the time and has it in its top three 74% of the time. Random guessing would score 12.5%.
+Hum or whistle ten seconds of a song, and this model guesses which of eight songs it is. On people it has never heard, it gets the right song 49% of the time and has it in its top three 76% of the time. Random guessing would score 12.5%.
 
 I built this for the Principles of Machine Learning module (ECS7020P) at Queen Mary University of London, using the MLEnd Hums and Whistles II dataset: 800 recordings from 187 people.
 
@@ -14,7 +14,7 @@ The melody is the only thing two recordings of the same song share. Everyone sta
 
 ## How it works
 
-1. **Track the pitch.** pYIN estimates the pitch every 16 ms between 65 Hz and 2.1 kHz, a range wide enough for whistles.
+1. **Track the pitch.** pYIN estimates the pitch every 16 ms between 65 Hz and 2.1 kHz, a range wide enough for whistles. The 10-second window starts at the first sung note.
 2. **Remove key and octave.** Pitch is converted to semitones and the clip's median is subtracted, so the same tune gives the same contour in any key.
 3. **Two models look at the contour in different ways.**
    - A random forest on summary features: which notes are used, which intervals occur, and a coarse 40-point outline of the tune.
@@ -27,12 +27,12 @@ Every validation split is grouped by participant, so the model is always scored 
 
 | Model | Test accuracy (95% CI) | Hums | Whistles |
 |---|---|---|---|
-| SVM on melody features | 43.9% (37–51%) | 54% | 33% |
-| Random forest on melody features | 42.7% (35–51%) | 57% | 28% |
-| DTW nearest neighbours | 45.7% (38–54%) | 55% | 35% |
-| **Ensemble (final)** | **45.1% (37–52%)** | **59%** | **30%** |
+| SVM on melody features | 45.7% (38–53%) | 55% | 35% |
+| Random forest on melody features | 51.2% (43–59%) | 68% | 33% |
+| DTW nearest neighbours | 48.8% (41–56%) | 56% | 41% |
+| **Ensemble (final)** | **49.4% (41–57%)** | **59%** | **39%** |
 
-164 test recordings from 38 unseen participants. The ensemble was chosen with cross-validation before the test set was used. On the test set the four models cannot be told apart, and I say so in the notebook rather than claim a winner.
+164 test recordings from 38 unseen participants. The ensemble was chosen with cross-validation before the test set was used. On the test set the four models cannot be told apart, and I say so in the notebook rather than claim a winner. Repeating the split ten times gives the ensemble an average of 53% with a spread of about 3 points.
 
 <p float="left">
   <img src="docs/figures/confusion_matrix.png" width="49%" />
@@ -44,8 +44,9 @@ Happy and Feeling are recognised well, while NewYork and Friend are close to cha
 ## What I learned
 
 - **Timbre features made things worse.** MFCCs, a standard audio feature, scored barely above chance on their own and lowered accuracy when added. They describe who is singing, not what.
-- **More training data made things worse,** when it came from the wrong place. Adding 10-second windows from later in each song lowered accuracy by up to 11 points, because the model is always tested on the first 10 seconds. Extra data only helps if it looks like the data the model will see in use.
-- **The order of the notes matters.** Removing the contour outline cost 5–10 points, and DTW, which only looks at order, matches the best feature model.
+- **More training data made things worse,** when it came from the wrong place. Adding 10-second windows from later in each song lowered accuracy by up to 12 points, because the model is always tested on the opening of the melody. Extra data only helps if it looks like the data the model will see in use.
+- **The order of the notes matters.** Removing the contour outline cost 7–12 points, and DTW, which only looks at order, matches the best feature model.
+- **Where the window starts matters.** Starting at the first sung note instead of at 0 seconds added about 3 points.
 - **More people would help.** The learning curve is still rising at 500 training recordings.
 
 ![Learning curve](docs/figures/learning_curve.png)
@@ -56,14 +57,14 @@ For the second part of the coursework I tested the unchanged model on newly coll
 
 | | Accuracy |
 |---|---|
-| All 96 new recordings | 50.0% (95% CI 41–60%) |
+| All 96 new recordings | 49.0% (95% CI 40–59%) |
 | Participant A | 97% |
-| My own recordings | 31% |
-| Participant B | 22% |
+| My own recordings | 25% |
+| Participant B | 25% |
 
-The average matched the test set, but it hid huge differences between people. I tested four reasons why it failed on my recordings: silence at the start, whistles above the pitch tracker's range, a different tempo, and a different melody shape. The first three did not hold up. My whistles are unusually high (around 3 kHz), but tracking them with a wider range made results worse, not better. The likeliest remaining cause is that I sing the tunes differently from most people in the training set.
+The average matched the test set, but it hid huge differences between people. Across all ten new participants the model scored 61%, with individual results from 25% to 97%. I tested four reasons why it failed on my recordings: silence at the start, whistles above the pitch tracker's range, a different tempo, and a different melody shape. Silence was ruled out and tempo made only a small difference. My whistles are unusually high (median 1.7 kHz against about 1.3 kHz for everyone else), but tracking them with a wider range made results worse, not better. The likeliest remaining cause is that I sing the tunes differently from most people in the training set.
 
-Two changes would make a real app more useful. Adding a user's own first attempts as references raised my accuracy from 25% to 38%. And if the model only answers when it is at least 50% confident, it answers a third of the clips and is right on 91% of them.
+Two changes would make a real app more useful. Adding a user's own first attempts as references raised my accuracy from 25% to 31%, and the average over all ten participants from 59% to 74%. And if the model only answers when it is at least 50% confident, it answers a third of the clips and is right on 94% of them.
 
 ## Repository layout
 
@@ -87,5 +88,4 @@ jupyter notebook hum_to_song.ipynb
 
 - M. Mauch and S. Dixon, "pYIN: A fundamental frequency estimator using probabilistic threshold distributions," ICASSP 2014.
 - H. Sakoe and S. Chiba, "Dynamic programming algorithm optimization for spoken word recognition," IEEE Trans. ASSP, 1978.
-- A. Ghias et al., "Query by humming: musical information retrieval in an audio database," ACM Multimedia 1995.
 - MLEnd Hums and Whistles II dataset, Queen Mary University of London.
