@@ -4,24 +4,6 @@ Hum or whistle ten seconds of a song, and this model guesses which of eight song
 
 I built this for the Principles of Machine Learning module (ECS7020P) at Queen Mary University of London, using the MLEnd Hums and Whistles II dataset: 800 recordings from 187 people.
 
-## Try it
-
-```bash
-pip install -r requirements.txt
-python predict.py my_hum.wav
-```
-
-```
-my_hum.wav
-  1. Feeling        71.4%
-  2. Necessities     8.6%
-  3. Married         6.7%
-```
-
-That is a real run on one of my own hums of Feeling, which the model never saw during training. A trained model is included in `models/`, so this works straight away.
-
-The eight songs are labelled Feeling, Friend, Happy, Married, Necessities, NewYork, RememberMe and TryEverything.
-
 ## Why it is hard
 
 The melody is the only thing two recordings of the same song share. Everyone starts on a different note, whistles are one or two octaves above hums, people change speed and pause for breath, and most of us are not perfectly in tune. The model has to recognise the shape of a tune while ignoring the voice, the key and the tempo.
@@ -87,17 +69,19 @@ Two changes would make a real app more useful. Adding a user's own first attempt
 
 ```
 hum_to_song.ipynb        full analysis: data, features, experiments, results
-src/humtosong/           feature extraction, DTW and the final model
-predict.py               command-line prediction
-models/humtosong.joblib  final model trained on all 800 recordings
-scripts/                 retrain the final model
+src/humtosong/           pitch features and DTW matching used by the notebook
 docs/figures/            figures used in this README
 data/my_recordings/      my own 32 hum and whistle recordings
 ```
 
 ## Reproducing the results
 
-The dataset is not stored here. The notebook and `python scripts/train_final_model.py` both download it from the [MLEnd GitHub repository](https://github.com/thekmannn/MLEndHW_Sample) (about 1.5 GB) into `Data/MLEndHW/` the first time they run. Pitch tracking then takes about 25 minutes on two CPU cores, and the features are cached for later runs. The training script rebuilds the model in `models/`.
+The dataset is not stored here. The notebook downloads it from the [MLEnd GitHub repository](https://github.com/thekmannn/MLEndHW_Sample) (about 1.5 GB) into `Data/MLEndHW/` the first time it runs. Pitch tracking then takes about 25 minutes on two CPU cores, and the features are cached for later runs.
+
+```bash
+pip install -r requirements.txt
+jupyter notebook hum_to_song.ipynb
+```
 
 ## References
 
