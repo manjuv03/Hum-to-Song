@@ -6,3 +6,4 @@ Data/
 __pycache__/
 .ipynb_checkpoints/
 .DS_Store
+!data/my_recordings/*.wav

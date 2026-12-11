@@ -74,7 +74,7 @@ Happy and Feeling are recognised well, while NewYork and Friend are close to cha
 
 ## Testing it on new people
 
-For the second part of the coursework I tested the unchanged model on newly collected recordings: my own 32 and those of two other students. These recordings are private course data and are not in this repository.
+For the second part of the coursework I tested the unchanged model on newly collected recordings: my own 32 and those of two other students. My own recordings are in [`data/my_recordings/`](data/my_recordings). The other students' recordings are private course data and are not included.
 
 | | Accuracy |
 |---|---|
@@ -97,6 +97,7 @@ models/humtosong.joblib  final model trained on all 800 recordings
 scripts/                 retrain the final model
 tests/                   unit tests (run with pytest)
 docs/figures/            figures used in this README
+data/my_recordings/      my own 32 hum and whistle recordings
 ```
 
 ## Reproducing the results
