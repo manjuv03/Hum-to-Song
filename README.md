@@ -100,7 +100,7 @@ data/my_recordings/      my own 32 hum and whistle recordings
 
 ## Reproducing the results
 
-The notebook downloads the dataset (about 1.5 GB) into `Data/MLEndHW/`. Pitch tracking takes about 25 minutes on two CPU cores the first time, and the features are then cached. `python scripts/train_final_model.py` retrains the model in `models/`.
+The dataset is not stored here. The notebook and `python scripts/train_final_model.py` both download it from the [MLEnd GitHub repository](https://github.com/thekmannn/MLEndHW_Sample) (about 1.5 GB) into `Data/MLEndHW/` the first time they run. Pitch tracking then takes about 25 minutes on two CPU cores, and the features are cached for later runs. The training script rebuilds the model in `models/`.
 
 ## References
 
