@@ -1,6 +1,5 @@
 # Hum to Song
 
-[![tests](https://github.com/manjuv03/Hum-to-Song/actions/workflows/tests.yml/badge.svg)](https://github.com/manjuv03/Hum-to-Song/actions/workflows/tests.yml)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/manjuv03/Hum-to-Song/blob/main/hum_to_song.ipynb)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -95,7 +94,6 @@ src/humtosong/           feature extraction, DTW and the final model
 predict.py               command-line prediction
 models/humtosong.joblib  final model trained on all 800 recordings
 scripts/                 retrain the final model
-tests/                   unit tests (run with pytest)
 docs/figures/            figures used in this README
 data/my_recordings/      my own 32 hum and whistle recordings
 ```
