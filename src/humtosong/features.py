@@ -113,7 +113,7 @@ def window_vector(w):
                                          mfcc_features(w["mfcc"])]))
 
 
-def dtw_sequence(f0, n_out=100):
-    """Relative pitch contour at 10 Hz, used for DTW matching."""
+def dtw_sequence(f0, n_out=100, limit=8):
+    """Relative pitch contour at 10 Hz for DTW matching, clipped to +-limit semitones."""
     rel, ok, _ = relative_semitones(f0)
-    return smooth_contour(rel, ok, n_out=n_out)
+    return np.clip(smooth_contour(rel, ok, n_out=n_out), -limit, limit)
