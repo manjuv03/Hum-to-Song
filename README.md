@@ -8,7 +8,7 @@ Hum or whistle ten seconds of a song, and this model guesses which of eight song
 |---|---|---|---|---|
 | 56.1% | 81.7% | 12.6% | 38 | 50.0% |
 
-I built this for the Principles of Machine Learning module (ECS7020P) at Queen Mary University of London, using the MLEnd Hums and Whistles II dataset: 800 recordings from 187 people.
+I built this for the Principles of Machine Learning module (ECS7020P) at Queen Mary University of London, using the module's MLEnd Hums and Whistles II dataset.
 
 ## Why it is hard
 
@@ -93,7 +93,7 @@ data/my_recordings/      my own 32 hum and whistle recordings
 
 ## Try it
 
-The dataset is not stored here. The notebook downloads it from the [MLEnd GitHub repository](https://github.com/thekmannn/MLEndHW_Sample) (about 2 GB) into `Data/MLEndHW/` the first time it runs. Pitch tracking then takes about 25 minutes on two CPU cores, and the features are cached for later runs. To reproduce everything, clone the repository, install the requirements, open the notebook and choose Run All:
+The course dataset is not stored here. The notebook fetches it the first time it runs. Pitch tracking then takes about 25 minutes on two CPU cores, and the features are cached for later runs. To reproduce everything, clone the repository, install the requirements, open the notebook and choose Run All:
 
 ```bash
 git clone https://github.com/manjuv03/Hum-to-Song.git
